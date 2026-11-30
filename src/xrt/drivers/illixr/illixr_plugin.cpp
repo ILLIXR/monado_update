@@ -1,5 +1,6 @@
 #include "illixr_plugin.hpp"
 #include "illixr_display_provider.hpp"
+#include "forward_endpoints.hpp"
 
 #include "illixr/data_format/poses/head_pose.hpp"
 #include "illixr/data_format/openxr_payloads.h"
@@ -58,6 +59,7 @@ illixr_plugin::illixr_plugin(const std::string &name_, phonebook *pb_)
     	                                     });
 #endif
     register_netcode_endpoints(registry_, sb, pb->lookup_impl<network::tcp_backend>());
+    register_forward_endpoints(registry_, pb);
 	sb_timewarp = pb_->lookup_impl<timewarp>();
 
 	offload_frames = sb->get_env_bool("ILLIXR_OFFLOAD_FRAMES", "false");
